@@ -1,23 +1,17 @@
 'use client'
 import { useState, useEffect } from 'react'
-import { supabase } from '@/lib/supabase'
-import { useRouter } from 'next/navigation'
 import { DragDropContext, Droppable, Draggable } from '@hello-pangea/dnd'
 import type { DropResult } from '@hello-pangea/dnd'
-import { getUserIdentifiers } from '@/lib/user'
-import { Advertisement } from '@/components/Advertisement'
-import { getSupabaseClient } from '@/lib/supabase'
-
-interface Task {
-  id: string
-  title: string
-  description: string | null
-  is_completed: boolean
-  display_order: number
-}
+import { 
+  getTasks, 
+  addTask, 
+  updateTask, 
+  completeTask, 
+  updateTasksOrder,
+  type Task 
+} from '@/lib/storage'
 
 export default function TasksPage() {
-  const router = useRouter()
   const [title, setTitle] = useState('')
   const [description, setDescription] = useState('')
   const [tasks, setTasks] = useState<Task[]>([])
@@ -28,20 +22,9 @@ export default function TasksPage() {
     loadTasks()
   }, [])
 
-  const loadTasks = async () => {
-    const client = await getSupabaseClient()
-    const { data, error } = await client
-      .from('tasks')
-      .select('*')
-      .eq('is_completed', false)
-      .order('display_order', { ascending: true })
-
-    if (error) {
-      console.error('Error loading tasks:', error)
-      return
-    }
-
-    setTasks(data || [])
+  const loadTasks = () => {
+    const loadedTasks = getTasks().filter(task => !task.isCompleted)
+    setTasks(loadedTasks)
   }
 
   const startEditing = (task: Task) => {
@@ -56,92 +39,44 @@ export default function TasksPage() {
     setDescription('')
   }
 
-  const completeTask = async (taskId: string) => {
-    try {
-      const client = await getSupabaseClient()
-      const { error } = await client
-        .from('tasks')
-        .update({ 
-          is_completed: true,
-          completed_at: new Date().toISOString()
-        })
-        .eq('id', taskId)
-
-      if (error) throw error
-
-      // 編集中のタスクをクリア
+  const handleCompleteTask = (taskId: string) => {
+    const updatedTask = completeTask(taskId)
+    if (updatedTask) {
       if (editingTask?.id === taskId) {
-        setEditingTask(null)
-        setTitle('')
-        setDescription('')
+        cancelEditing()
       }
-
-      // 残りのタスクを取得
-      const { data: remainingTasks, error: fetchError } = await client
-        .from('tasks')
-        .select('*')
-        .eq('is_completed', false)
-        .order('display_order', { ascending: true })
-
-      if (fetchError) {
-        console.error('Error fetching remaining tasks:', fetchError)
-        return
-      }
-
-      // タスク一覧を更新
-      setTasks(remainingTasks || [])
-
-    } catch (error) {
-      console.error('Error completing task:', error)
+      loadTasks()
     }
   }
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
     setIsSubmitting(true)
 
     try {
-      const client = await getSupabaseClient()
-      const identifiers = await getUserIdentifiers()
-      
-      // 現在のタスク数をチェック
-      const { count, error: countError } = await client
-        .from('tasks')
-        .select('*', { count: 'exact', head: true })
-        .eq('is_completed', false)
-        .match({
-          ...(identifiers.userId ? { user_id: identifiers.userId } : { anonymous_id: identifiers.anonymousId })
-        })
+      const allTasks = getTasks()
+      const incompleteTasks = allTasks.filter(t => !t.isCompleted)
 
-      if (countError) throw countError
-
-      if (count && count >= 20) {
+      if (incompleteTasks.length >= 20) {
         alert('You can only create up to 20 tasks')
         return
       }
 
-      // 最大の display_order を取得
-      const { data: maxOrderTask } = await client
-        .from('tasks')
-        .select('display_order')
-        .order('display_order', { ascending: false })
-        .limit(1)
-        .single()
-
-      const newOrder = (maxOrderTask?.display_order || 0) + 1
+      const maxOrder = Math.max(...tasks.map(t => t.displayOrder), -1)
       
-      const { error } = await client.from('tasks').insert([
-        {
+      if (editingTask) {
+        updateTask(editingTask.id, {
           title,
-          description,
-          is_completed: false,
-          user_id: identifiers.userId,
-          anonymous_id: identifiers.anonymousId,
-          display_order: newOrder
-        },
-      ])
-
-      if (error) throw error
+          description: description || undefined
+        })
+      } else {
+        addTask({
+          title,
+          description: description || undefined,
+          isCompleted: false,
+          displayOrder: maxOrder + 1
+        })
+      }
 
       setTitle('')
       setDescription('')
@@ -155,7 +90,7 @@ export default function TasksPage() {
     }
   }
 
-  const onDragEnd = async (result: DropResult) => {
+  const onDragEnd = (result: DropResult) => {
     if (!result.destination) return
 
     const items = Array.from(tasks)
@@ -163,33 +98,11 @@ export default function TasksPage() {
     items.splice(result.destination.index, 0, reorderedItem)
 
     setTasks(items)
-
-    try {
-      const client = await getSupabaseClient()
-      const updates = items.map((task, index) => ({
-        id: task.id,
-        display_order: index + 1,
-        title: task.title,
-        description: task.description,
-        is_completed: task.is_completed
-      }))
-
-      const { error } = await client
-        .from('tasks')
-        .upsert(updates, {
-          onConflict: 'id'
-        })
-
-      if (error) throw error
-    } catch (error) {
-      console.error('Error updating order:', error)
-      loadTasks()
-    }
+    updateTasksOrder(items.map(task => task.id))
   }
 
   return (
     <div className="max-w-2xl mx-auto space-y-6 p-4">
-      {/* Task creation/edit form */}
       <div className="bg-gray-800 shadow-sm border border-gray-700 rounded-lg p-4">
         <form onSubmit={handleSubmit} className="space-y-4">
           <div className="flex gap-4">
@@ -273,7 +186,7 @@ export default function TasksPage() {
                             Edit
                           </button>
                           <button
-                            onClick={() => completeTask(task.id)}
+                            onClick={() => handleCompleteTask(task.id)}
                             className="text-sm bg-gray-700 text-green-400 px-2 py-1 rounded border border-gray-600 hover:bg-gray-600 transition-colors"
                           >
                             Complete

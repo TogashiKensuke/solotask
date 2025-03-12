@@ -1,18 +1,8 @@
 'use client'
 import { useEffect, useState } from 'react'
-import { supabase } from '@/lib/supabase'
 import { TaskCard } from '@/components/TaskCard'
 import { CompletionMessage } from '@/components/CompletionMessage'
-import { getUserIdentifiers } from '@/lib/user'
-import { getSupabaseClient } from '@/lib/supabase'
-
-interface Task {
-  id: string
-  title: string
-  description: string | null
-  is_completed: boolean
-  display_order: number
-}
+import { getTasks, completeTask, type Task } from '@/lib/storage'
 
 export default function Home() {
   const [currentTask, setCurrentTask] = useState<Task | null>(null)
@@ -21,59 +11,20 @@ export default function Home() {
     loadNextTask()
   }, [])
 
-  const loadNextTask = async () => {
-    const client = await getSupabaseClient()
-    const { data, error } = await client
-      .from('tasks')
-      .select('*')
-      .eq('is_completed', false)
-      .order('display_order', { ascending: true })
-      .limit(1)
-      .single()
+  const loadNextTask = () => {
+    const tasks = getTasks()
+    const nextTask = tasks
+      .filter(task => !task.isCompleted)
+      .sort((a, b) => a.displayOrder - b.displayOrder)[0]
 
-    if (error) {
-      console.error('Error loading task:', error)
-      return
-    }
-
-    setCurrentTask(data)
+    setCurrentTask(nextTask || null)
   }
 
-  const completeTask = async () => {
+  const handleCompleteTask = () => {
     if (!currentTask) return
 
-    try {
-      const client = await getSupabaseClient()
-      const { error } = await client
-        .from('tasks')
-        .update({ 
-          is_completed: true,
-          completed_at: new Date().toISOString() 
-        })
-        .eq('id', currentTask.id)
-
-      if (error) throw error
-
-      // 残りのタスクを確認
-      const { data: remainingTasks, error: fetchError } = await client
-        .from('tasks')
-        .select('*')
-        .eq('is_completed', false)
-        .order('display_order', { ascending: true })
-        .limit(1)
-        .single()
-
-      if (fetchError && fetchError.code === 'PGRST116') {
-        // PGRST116はデータが見つからない場合のエラーコード
-        setCurrentTask(null)
-      } else if (fetchError) {
-        console.error('Error fetching next task:', fetchError)
-      } else {
-        setCurrentTask(remainingTasks)
-      }
-    } catch (error) {
-      console.error('Error completing task:', error)
-    }
+    completeTask(currentTask.id)
+    loadNextTask()
   }
 
   if (!currentTask) {
@@ -86,7 +37,7 @@ export default function Home() {
         <TaskCard
           title={currentTask.title}
           description={currentTask.description}
-          onComplete={completeTask}
+          onComplete={handleCompleteTask}
         />
       </div>
     </div>
