@@ -2,6 +2,8 @@
 import { useState, useEffect } from 'react'
 import { DragDropContext, Droppable, Draggable } from '@hello-pangea/dnd'
 import type { DropResult } from '@hello-pangea/dnd'
+import Link from 'next/link'
+import { useTranslation } from '@/hooks/useTranslation'
 import { 
   getTasks, 
   addTask, 
@@ -17,6 +19,7 @@ export default function TasksPage() {
   const [tasks, setTasks] = useState<Task[]>([])
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [editingTask, setEditingTask] = useState<Task | null>(null)
+  const { t } = useTranslation()
 
   useEffect(() => {
     loadTasks()
@@ -202,6 +205,24 @@ export default function TasksPage() {
           )}
         </Droppable>
       </DragDropContext>
+
+      {/* Footer Links */}
+      <div className="mt-8 pt-4 border-t border-gray-700">
+        <div className="flex justify-center space-x-8 text-sm">
+          <Link
+            href="/terms"
+            className="text-gray-400 hover:text-gray-300 transition-colors"
+          >
+            {t('common.terms')}
+          </Link>
+          <Link
+            href="/privacy"
+            className="text-gray-400 hover:text-gray-300 transition-colors"
+          >
+            {t('common.privacy')}
+          </Link>
+        </div>
+      </div>
     </div>
   )
 } 
