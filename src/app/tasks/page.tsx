@@ -12,6 +12,7 @@ import {
   updateTasksOrder,
   type Task 
 } from '@/lib/storage'
+import { Advertisement } from '@/components/Advertisement'
 
 export default function TasksPage() {
   const [title, setTitle] = useState('')
@@ -148,7 +149,7 @@ export default function TasksPage() {
         </form>
       </div>
 
-      {/* <Advertisement /> */}
+      <Advertisement />
 
       {/* Task list */}
       <DragDropContext onDragEnd={onDragEnd}>

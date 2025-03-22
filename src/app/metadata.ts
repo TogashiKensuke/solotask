@@ -70,6 +70,6 @@ export const metadata: Metadata = {
     }
   },
   verification: {
-    google: "あなたのGoogle Search Console確認コード",
+    google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION,
   }
 } 

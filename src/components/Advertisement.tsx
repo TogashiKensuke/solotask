@@ -1,5 +1,5 @@
 'use client'
-import { useEffect, useRef } from 'react'
+import { useEffect } from 'react'
 
 // グローバルな型定義を追加
 declare global {
@@ -9,36 +9,22 @@ declare global {
 }
 
 export function Advertisement() {
-  const adRef = useRef<HTMLDivElement>(null)
-  const isLoaded = useRef(false)
-
   useEffect(() => {
-    if (isLoaded.current || !adRef.current) return
-    
     try {
-      // AdSenseの非同期読み込み
-      const script = document.createElement('script')
-      script.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js'
-      script.async = true
-      script.crossOrigin = 'anonymous'
-      script.dataset.adClient = 'ca-pub-XXXXXXXXXXXXXXXX' // あなたのAdSenseコード
-      document.head.appendChild(script)
-
-      // 広告の表示
-      ;(window.adsbygoogle = window.adsbygoogle || []).push({})
-      isLoaded.current = true
-    } catch (error) {
-      console.error('Error loading ads:', error)
+      // @ts-ignore
+      (window.adsbygoogle = window.adsbygoogle || []).push({})
+    } catch (err) {
+      console.error('Error loading ad:', err)
     }
   }, [])
 
   return (
-    <div ref={adRef} className="my-8 text-center">
+    <div className="my-8">
       <ins
         className="adsbygoogle"
         style={{ display: 'block' }}
-        data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" // あなたのAdSenseコード
-        data-ad-slot="XXXXXXXXXX" // 広告ユニットのID
+        data-ad-client={process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID}
+        data-ad-slot={process.env.NEXT_PUBLIC_ADSENSE_SLOT_ID}
         data-ad-format="auto"
         data-full-width-responsive="true"
       />
