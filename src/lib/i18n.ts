@@ -62,7 +62,7 @@ export const translations: Record<Language, Record<string, TranslationValue>> = 
       title: 'About SoloTask',
       whatIs: {
         title: 'What is SoloTask?',
-        description: 'SoloTask is a unique task management tool designed to help you focus on one task at a time, increasing productivity and reducing stress from multitasking.',
+        description: 'SoloTask is a unique task management tool designed to help you focus on one task at a time, increasing productivity and reducing stress from multitasking. ※All processing is done in the browser, so your task data is never sent to any server.',
         point1: 'Single-task focus to maximize concentration',
         point2: 'Simple and intuitive interface',
         point3: 'Science-based approach to productivity'
@@ -149,7 +149,7 @@ export const translations: Record<Language, Record<string, TranslationValue>> = 
       title: 'SoloTaskについて',
       whatIs: {
         title: 'SoloTaskとは？',
-        description: 'SoloTaskは、1つのタスクに集中することで生産性を向上させ、マルチタスクによるストレスを軽減する新しいタスク管理ツールです。',
+        description: 'SoloTaskは、1つのタスクに集中することで生産性を向上させ、マルチタスクによるストレスを軽減する新しいタスク管理ツールです。※処理は全てブラウザ上で行なっているため、タスクデータが送られることはありません。',
         point1: '集中力を最大化する単一タスク集中方式',
         point2: 'シンプルで直感的なインターフェース',
         point3: '科学的アプローチに基づく生産性向上'
