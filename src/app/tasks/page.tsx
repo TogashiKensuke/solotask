@@ -149,8 +149,6 @@ export default function TasksPage() {
         </form>
       </div>
 
-      <Advertisement />
-
       {/* Task list */}
       <DragDropContext onDragEnd={onDragEnd}>
         <Droppable droppableId="tasks">
@@ -206,6 +204,8 @@ export default function TasksPage() {
           )}
         </Droppable>
       </DragDropContext>
+
+      <Advertisement />
 
       {/* Footer Links */}
       <div className="mt-8 pt-4 border-t border-gray-700">
