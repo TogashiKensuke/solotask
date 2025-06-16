@@ -8,6 +8,7 @@ import { FeedbackButton } from "@/components/FeedbackButton";
 import { LanguageProvider } from "@/contexts/LanguageContext";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { useTranslation } from "@/hooks/useTranslation";
+import { GoogleAnalytics } from '@next/third-parties/google'
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -19,21 +20,6 @@ export default function RootLayout({
   return (
     <html lang="en" className="dark">
       <head>
-        {/* Google Analytics */}
-        <script
-          async
-          src={`https://www.googletagmanager.com/gtag/js?id=${process.env.NEXT_PUBLIC_GA_ID}`}
-        />
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `
-              window.dataLayer = window.dataLayer || [];
-              function gtag(){dataLayer.push(arguments);}
-              gtag('js', new Date());
-              gtag('config', '${process.env.NEXT_PUBLIC_GA_ID}');
-            `,
-          }}
-        />
         {/* Google AdSense */}
         <script
           async
@@ -45,6 +31,7 @@ export default function RootLayout({
         <LanguageProvider>
           <LayoutContent>{children}</LayoutContent>
         </LanguageProvider>
+        <GoogleAnalytics gaId="G-LV9YYNMZKY" />
       </body>
     </html>
   );

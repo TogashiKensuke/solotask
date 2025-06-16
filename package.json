@@ -2,6 +2,7 @@
   "dependencies": {
     "@geist-ui/core": "^2.3.8",
     "@hello-pangea/dnd": "^18.0.1",
+    "@next/third-parties": "^15.3.3",
     "@types/uuid": "^10.0.0",
     "next": "^14.2.23",
     "react": "18.2.0",
