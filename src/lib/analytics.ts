@@ -1,9 +1,52 @@
-// gtagの型定義
-declare global {
-  interface Window {
-    gtag: (command: string, eventName: string, params?: any) => void;
+// Google Analytics 4 の設定とユーティリティ関数
+
+// Google Analytics の初期化
+export const initGA = () => {
+  if (typeof window !== 'undefined') {
+    console.log('Initializing Google Analytics...');
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function() {
+      window.dataLayer.push(arguments);
+    };
+    
+    window.gtag('js', new Date());
+    window.gtag('config', 'G-LV9YYNMZKY', {
+      page_title: document.title,
+      page_location: window.location.href,
+    });
+    console.log('Google Analytics initialized successfully');
   }
-}
+};
+
+// ページビューのトラッキング
+export const trackPageView = (url: string) => {
+  if (typeof window !== 'undefined' && window.gtag) {
+    console.log('Tracking page view:', url);
+    window.gtag('config', 'G-LV9YYNMZKY', {
+      page_path: url,
+    });
+  }
+};
+
+// イベントのトラッキング
+export const trackEvent = (action: string, category: string, label?: string, value?: number) => {
+  if (typeof window !== 'undefined' && window.gtag) {
+    console.log('Tracking event:', { action, category, label, value });
+    window.gtag('event', action, {
+      event_category: category,
+      event_label: label,
+      value: value,
+    });
+  }
+};
+
+// カスタムイベントのトラッキング
+export const trackCustomEvent = (eventName: string, parameters?: Record<string, any>) => {
+  if (typeof window !== 'undefined' && window.gtag) {
+    console.log('Tracking custom event:', eventName, parameters);
+    window.gtag('event', eventName, parameters);
+  }
+};
 
 // セッションIDの取得
 const getSessionId = () => {
@@ -96,31 +139,6 @@ const sendAnalyticsData = async () => {
       analyticsQueue.push(...dataToSend.slice(-spaceAvailable))
     }
   }
-}
-
-// イベントトラッキング
-export const trackEvent = (eventName: string, properties?: Record<string, any>) => {
-  if (typeof eventName !== 'string' || eventName.length === 0) {
-    console.error('Invalid event name')
-    return
-  }
-
-  // Google Analytics
-  if (typeof window.gtag !== 'undefined') {
-    window.gtag('event', eventName, sanitizeData(properties))
-  }
-
-  // 独自の分析データ収集
-  const analyticsData = {
-    event: eventName,
-    properties: properties,
-    timestamp: new Date().toISOString(),
-    sessionId: getSessionId(),
-    taskCompletionRate: calculateTaskCompletionRate(),
-    averageFocusTime: calculateAverageFocusTime(),
-  }
-
-  queueAnalyticsData(analyticsData)
 }
 
 // 定期的なデータ送信（メモリリーク防止のためcleanup関数を返す）
