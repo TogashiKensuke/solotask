@@ -19,7 +19,7 @@ export default function RootLayout({
         {/* Google AdSense */}
         <script
           async
-          src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID}`}
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3511287061760981"
           crossOrigin="anonymous"
         />
       </head>
