@@ -10,8 +10,12 @@ declare global {
 
 export function Advertisement() {
   useEffect(() => {
+    console.log('Advertisement component mounted')
+    console.log('adsbygoogle available:', typeof window.adsbygoogle !== 'undefined')
+    
     try {
       (window.adsbygoogle = window.adsbygoogle || []).push({})
+      console.log('Ad push successful')
     } catch (err) {
       console.error('Error loading ad:', err)
     }

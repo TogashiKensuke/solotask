@@ -17,7 +17,8 @@
       "mcp__serena__replace_regex",
       "mcp__serena__replace_symbol_body",
       "mcp__ide__getDiagnostics",
-      "mcp__serena__create_text_file"
+      "mcp__serena__create_text_file",
+      "Bash(npm run dev:*)"
     ],
     "deny": [],
     "ask": [],
