@@ -27,7 +27,7 @@ export function Advertisement() {
         className="adsbygoogle"
         style={{ display: 'block' }}
         data-ad-client="ca-pub-3511287061760981"
-        data-ad-slot="1515227142"
+        data-ad-slot="2631570529"
         data-ad-format="auto"
         data-full-width-responsive="true"
       />
