@@ -22,6 +22,7 @@ export default function RootLayout({
           src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3511287061760981"
           crossOrigin="anonymous"
         />
+        <meta name="google-adsense-account" content="ca-pub-3511287061760981" />
       </head>
       <body className={`${inter.className} antialiased bg-gray-900 text-gray-100`}>
         <LanguageProvider>
