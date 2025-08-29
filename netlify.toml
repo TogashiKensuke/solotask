@@ -1,0 +1,12 @@
+# Solotaskプロジェクトのビルド設定
+[build]
+  publish = ".next"
+  command = "npm run build"
+
+# メインドメインへのリダイレクト設定
+# すべてのアクセスをgatowostudio.com/tools/solotask/へリダイレクト
+[[redirects]]
+  from = "/*"
+  to = "https://gatowostudio.com/tools/solotask/:splat"
+  status = 301
+  force = true
