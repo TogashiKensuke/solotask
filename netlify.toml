@@ -3,10 +3,14 @@
   publish = ".next"
   command = "npm run build"
 
-# メインドメインへのリダイレクト設定
-# すべてのアクセスをgatowostudio.com/tools/solotask/へリダイレクト
+# サブドメイン直接アクセスをメインドメインへリダイレクト
+# ただし、X-Forwarded-Hostヘッダーをチェックしてループを防ぐ
 [[redirects]]
   from = "/*"
   to = "https://gatowostudio.com/tools/solotask/:splat"
   status = 301
-  force = true
+  force = false
+  conditions = {Host = ["solotask.gatowostudio.com"]}
+  
+# 注意: conditions.Hostでsolotask.gatowostudio.comへの直接アクセスのみリダイレクト
+# プロキシ経由のアクセスはHost=gatowostudio.comなのでリダイレクトされない
