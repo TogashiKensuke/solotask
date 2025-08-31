@@ -3,14 +3,28 @@
   publish = ".next"
   command = "npm run build"
 
-# サブドメイン直接アクセスをメインドメインへリダイレクト
-# ただし、X-Forwarded-Hostヘッダーをチェックしてループを防ぐ
+# Essential Next.js plugin
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
+
+# _next静的アセットの処理
 [[redirects]]
-  from = "/*"
-  to = "https://gatowostudio.com/tools/solotask/:splat"
+  from = "/_next/static/*"
+  to = "/_next/static/:splat"
+  status = 200
+  force = true
+
+# サブドメイン直接アクセスをメインドメインへリダイレクト
+# ただし_nextディレクトリは除外（静的アセット用）
+[[redirects]]
+  from = "https://solotask.gatowostudio.com/"
+  to = "https://gatowostudio.com/tools/solotask/"
   status = 301
-  force = false
-  conditions = {Host = ["solotask.gatowostudio.com"]}
-  
-# 注意: conditions.Hostでsolotask.gatowostudio.comへの直接アクセスのみリダイレクト
-# プロキシ経由のアクセスはHost=gatowostudio.comなのでリダイレクトされない
+  force = true
+
+[[redirects]]
+  from = "https://solotask.gatowostudio.com/:path"
+  to = "https://gatowostudio.com/tools/solotask/:path"
+  status = 301
+  force = true
+  conditions = {path = ["!/_next/*", "!/_next/static/*"]}
