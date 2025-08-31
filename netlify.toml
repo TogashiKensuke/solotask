@@ -6,3 +6,11 @@
 # Essential Next.js plugin
 [[plugins]]
   package = "@netlify/plugin-nextjs"
+
+# JavaScriptによるクライアントサイドリダイレクト用
+# _document.jsまたは_app.jsに以下のスクリプトを追加することを推奨
+# <script>
+#   if (window.location.hostname === 'solotask.gatowostudio.com') {
+#     window.location.replace('https://gatowostudio.com/tools/solotask' + window.location.pathname);
+#   }
+# </script>

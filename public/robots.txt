@@ -1,0 +1,8 @@
+# Solotask robots.txt
+# サブドメインのインデックスをブロックし、メインドメインを優先
+
+User-agent: *
+Disallow: /
+
+# メインドメインのURLを案内
+Sitemap: https://gatowostudio.com/sitemap.xml

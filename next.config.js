@@ -1,6 +1,10 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
+  // ベースパスとアセットプレフィックスの設定
+  // 環境変数で切り替え可能
+  basePath: process.env.NEXT_PUBLIC_BASE_PATH || '',
+  assetPrefix: process.env.NEXT_PUBLIC_ASSET_PREFIX || '',
   // Google Analyticsのための設定
   experimental: {
     optimizePackageImports: ['@next/third-parties']
