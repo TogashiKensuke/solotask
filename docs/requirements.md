@@ -1,5 +1,10 @@
 # 機能要件定義書
 
+> **【ステータス注記 / 2026-06】** 本書はプロジェクト初期（2024年）の構想メモです。
+> 現行実装は **Next.js (App Router) + TypeScript + Tailwind CSS + localStorage** によるクライアント完結型で、
+> Supabase・認証・サーバDB は採用していません。ホスティングは **Netlify**（`solotask.gatowostudio.com`）です。
+> 以降に登場する Supabase / Vercel / `solo-task.com` 等は当時の構想であり、現状とは異なります。
+
 ## プロジェクト概要
 ### 基本情報
 - プロジェクト名：SoloTask（ドメイン：solo-task.com）

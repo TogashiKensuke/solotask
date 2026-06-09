@@ -136,4 +136,8 @@ storybook-static/
 **/public/fallback-*.js
 
 # Sentry
-.sentryclirc 
+.sentryclirc
+
+# 開発ツールのローカル成果物（リポジトリに含めない）
+.serena/
+.claude/settings.local.json 

@@ -1,10 +1,12 @@
 import { Inter } from "next/font/google";
 import "./globals.css";
 import { CookieConsent } from "@/components/CookieConsent";
-import { FeedbackButton } from "@/components/FeedbackButton";
 import { LanguageProvider } from "@/contexts/LanguageContext";
 import { Navigation } from "@/components/Navigation";
 import { GoogleAnalytics } from '@next/third-parties/google'
+
+// metadata はルートレイアウトで定義し、全ルートの既定メタ情報として継承させる
+export { metadata } from "./metadata";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -31,7 +33,6 @@ export default function RootLayout({
             {children}
           </main>
           <CookieConsent />
-          {/* <FeedbackButton /> */}
         </LanguageProvider>
         <GoogleAnalytics gaId="G-LV9YYNMZKY" />
       </body>

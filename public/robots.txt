@@ -1,8 +1,8 @@
-# Solotask robots.txt
-# サブドメインのインデックスをブロックし、メインドメインを優先
+# Solotask (https://solotask.gatowostudio.com)
+# 独立サブドメインとして公開。クロール・インデックスを許可する。
 
 User-agent: *
-Disallow: /
+Allow: /
+Disallow: /api/
 
-# メインドメインのURLを案内
-Sitemap: https://gatowostudio.com/sitemap.xml
+Sitemap: https://solotask.gatowostudio.com/sitemap.xml

@@ -1,6 +1,7 @@
 import { Metadata } from "next"
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://solotask.gatowostudio.com"),
   title: {
     default: "SoloTask - シングルタスク特化型タスク管理ツール | 集中力向上アプリ",
     template: "%s | SoloTask - 生産性向上ツール"
@@ -36,27 +37,12 @@ export const metadata: Metadata = {
     locale: "ja_JP",
     alternateLocale: "en_US",
     type: "website",
-    siteName: "SoloTask",
-    images: [
-      {
-        url: "/og-image.png",
-        width: 1200,
-        height: 630,
-        alt: "SoloTask - シングルタスク特化型タスク管理ツール"
-      }
-    ]
+    siteName: "SoloTask"
   },
   twitter: {
-    card: "summary_large_image",
+    card: "summary",
     title: "SoloTask - シングルタスク特化型タスク管理",
-    description: "1つのタスクに集中して生産性を向上させるタスク管理ツール",
-    images: ["/twitter-image.png"]
-  },
-  alternates: {
-    languages: {
-      'en-US': '/en',
-      'ja-JP': '/ja'
-    }
+    description: "1つのタスクに集中して生産性を向上させるタスク管理ツール"
   },
   robots: {
     index: true,
